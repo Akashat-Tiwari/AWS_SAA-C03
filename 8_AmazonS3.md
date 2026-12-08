@@ -1,0 +1,85 @@
+# Amazon S3 - Basics
+- It is advertised as the "infinitely scalable" storage.
+  
+## Amazon S3 use cases
+- NASDAQ: stores 7 years of data into S3 glacier
+- SYSCO: run analytics on its data and gain business insights
+- backup and hybrid cloud storage(on primesis storage plus extension to cloud storage)
+- data lakes and big data analytics, application hosting, media hosting, static website hosting
+
+## Amazon S3 buckets
+- S3 allows user to store objects(files) in buckets(directories) within the cloud
+- *S3 looks like a global service but buckets are created in a Region ie at regional level.*
+- Naming:
+
+      - shared global namespace: having a globally unique name(across all regions all accounts)
+      - account regional namespace: allows for "re-use" of the bucket name across regions : account regional namespace suffix is added to make it unique
+- Naming constraints:
+
+      - no upper case, no underscore, not an IP, must start with lower case letter or number
+      - MUST NOT start with the prefix "xn-" and MUST NOT end with the suffix "-s3alias"
+
+## Amazon S3 objects
+- objects(files) have a key, the key is the FULL path of the object within the bucket
+- examples:
+
+      - s3://my-bucket/my-file.txt -> my-file.txt is key for my-file.txt
+      - s3://my-bucket/my-folder1/my-another-folder2/my-file.txt -> my-folder1/my-another-folder2/my-file.txt is the key for my-file.txt
+
+- key is composed of "prefix" + "object name" like my-folder1/my-another-folder2/ as prefix and my-file.txt as object name
+- *there's no concept of "directories" within buckets, although the UI will TRICK you*
+  
+## Amazon S3 objects(const.)
+- object values are the content of the body
+- *max object size is 50TB*
+- if uploading more than 5GB, must use "multi-part upload" like if object size is 20GB must upload in 4 parts or segments.
+- metadata: list of key-value pairs that indicates some elements about the file/object
+- Tags: unicode key- value pair upto 10- for security, version ID (is versioning is enabled)
+
+### you can view you own objects due to *S3 pre-signed URL*, why? because it contains the credentials/signature that i/owner am the one making request (public access is denied but owner can view). 
+
+## Amazon S3 security
+- user-based: IAM policies: which API calls should be allowed for a specific IAM user
+- resource-based:
+
+      - bucket policies: bucket wide rules from S3 console -allows cross account access
+      - objects ACL (Access Control List): finer grain (can be disabled)
+      - bucket ACL (Access Control List): less common (can be disabled)
+- **NOTE: an IAM user can access a S3 object if: 1. The IAM permissions allow it OR the resource pollicy allows it, 2. and there is no explicit DENY**
+
+## Bucket policies
+### JSON based policies
+
+    - resources: buckets/ objects
+    - effect: Deny/Allow
+    - actions: set of API to allow or deny
+    - principal: the account or user to apply the policy to 
+    
+<img width="800" height="650" alt="WhatsApp Image 2026-12-08 at 22 26 06" src="https://github.com/user-attachments/assets/7df9e191-8308-4839-873a-d640cd8576e4" />
+
+### use S3 bucket policy to
+
+    - grant public access to the bucket or public read 
+    - grant access to other account - cross account
+    - force object to be encrypted at upload
+    
+- examples:
+
+      - public access- use bucket policy: to an anonymous www website visitor: use bucket policy (apply to the bucket)
+      - user access to S3 - use IAM policies: IAM user wants to access the bucket so assign the IAM permissions through the IAM policies to access the bucket
+      - EC2 instance access- use IAM roles: EC2 instance role- IAM permissions
+      - cross account access - use bucket policy: IAM user in other AWS account - S3 bucket policy allows cross account
+
+- Bucket settings to Block Public Access: default ON ie block public access, created by AWS itself to provide additional security to company data leaks
+- bucket ARN : Amazon Resource Name is used to provide a public access to bucket with a /* as suffix because *Actions* is applied to all objects but within bucket
+  
+## S3 website- Overview
+
+
+# Amazon S3 - Advanced
+
+# stateful web app: MyClothes.com
+- shopping website with hundreads of users at the same time
+- users should not loose their shopping cart, and have their details (address, etc) in database
+- we need to scale, maintain horizontal scalability and keep our application website as stateless as possible
+##
