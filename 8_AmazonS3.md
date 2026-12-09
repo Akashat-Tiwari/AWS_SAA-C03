@@ -74,7 +74,26 @@
 - bucket ARN : Amazon Resource Name is used to provide a public access to bucket with a /* as suffix because *Actions* is applied to all objects but within bucket
   
 ## S3 website- Overview
+### Static website hosting
+- S3 can host static websites and have them accessible on internet
+- the website URL depends upon the AWS region,
 
+      - http://bucket-name.s3-website-or.aws-region.amazonaws.com
+      - http://demo-bucket.s3-website-or.ap-south-1.amazonaws.com
+- **NOTE: if you get a 403 Forbidden error, make sure the bucket policy allows public reads.**
+
+## Amazon S3- VERSIONING
+- can version your files in S3 bucket, it is enabled at bucket level
+- *same key overwrite will change the version: 1,2,3,...*, uploading the updated file at the exact same location of the previous file
+- use case: protect against un-intended deletes(ability to restore a previous version) and easy roll back to previous versions
+- **NOTE**
+
+      - suspending versioning does not delete the previous versions
+      - any file (that is not versioned) prior to enabling versioning will have version "null"
+<img width="500" height="700" alt="WhatsApp Image 2026-12-09 at 14 40 57" src="https://github.com/user-attachments/assets/1c7493b1-f99a-4084-b117-0a0b2813afad" />
+
+## Amazon S3- Replication
+- 
 
 # Amazon S3 - Advanced
 
