@@ -92,8 +92,24 @@
       - any file (that is not versioned) prior to enabling versioning will have version "null"
 <img width="500" height="700" alt="WhatsApp Image 2026-12-09 at 14 40 57" src="https://github.com/user-attachments/assets/1c7493b1-f99a-4084-b117-0a0b2813afad" />
 
-## Amazon S3- Replication
+## Amazon S3- Replication: CRR(Cross-Region Replication) & SRR(Same-Region Replication)
+- must enable versioning in source and destination buckets (version ID will be same for destination as that of source)
+- buckets can be in different AWS accounts
+- copying is Asynchronous
+- must give proper IAM permissions(read and write) to S3
+- use cases:
+
+      - CRR: lower latency access, replication across accounts 
+      - SRR: replication between production and test accounts
+  
+- after you enable replication, only new objects are replicated
+- optionally, you can replicate existing objects and objects that failed replication using *S3 Batch Replication.*
+- for delete operations, can replicate delete markers(but default is OFF) but cannot replicate the deletions with a version ID (permanent delete they are)
+- there is no **chaining of replication**: if bucket A has replication into bucket B, which has replication into bucket C, then objects created in bucket A are not replicated to bucket C.
+
+## S3-storage classes: Overview
 - 
+
 
 # Amazon S3 - Advanced
 
