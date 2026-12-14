@@ -72,6 +72,7 @@
 
 - Bucket settings to Block Public Access: default ON ie block public access, created by AWS itself to provide additional security to company data leaks
 - bucket ARN : Amazon Resource Name is used to provide a public access to bucket with a /* as suffix because *Actions* is applied to all objects but within bucket
+- **explicit DENY in an IAM policy will take precedence over an S3 bucket policy**
   
 ## S3 website- Overview
 ### Static website hosting
@@ -107,11 +108,62 @@
 - for delete operations, can replicate delete markers(but default is OFF) but cannot replicate the deletions with a version ID (permanent delete they are)
 - there is no **chaining of replication**: if bucket A has replication into bucket B, which has replication into bucket C, then objects created in bucket A are not replicated to bucket C.
 
-## S3-storage classes: Overview
-- 
+## S3-storage classes: Overview (7 classes)
+- General purpose, Infrequent Access(IA), one zone infrequent access
+- glacier instant retrieval, glacier flexible retrieval, glacier deep archive
+- intelligent tiering
+- can move between classes manually or using S3 lifecycle configurations
 
+### S3 durability and Availability
+- durability: high durability (11 9's ie 99.999999999%) of objects across multi AZ, 1 object incur a loss out of 10^7 objects in S3, same for all storage classes.
+- availability: measures how readily/much a service is available, ex: s3 standard GP has 99.99% availability, varies depending on storage classes.
+
+### S3 standard- GP (normal bucket)
+- 99.99% available, used for frequently accessed data, low latency high throughput
+- use cases: big data analytics, mobile & gaming applications
+
+### S3 Infrequent Access storage classes
+- less frequently accessed data, but requires rapid access when needed, lower cost than S3 standard GP
+- **S3 standard- IA(bucket with arrow)**: 99.9% availability, use cases: disaster recovery, backups
+- **S3 One Zone- IA(bucket with location marker)**: 99.5% availability, 11 9's durability in a AZ, but data is lost when AZ is destroyed, use cases: secondary backups copies, or data you can re-create.
+
+### S3 Glacier storage classes
+- low cost object storage meant for archiving, price for storage + retrieval cost
+- **S3 Glacier instant retrieval(bucket with glacier + thunderbolt): milli sec retrieval, great for data accessed once a quarter, min. storage duration is 90 days.**
+- **S3 Glacier flexible retrieval(bucket with glacier): expedited(1-5 mins), standard(3-5 hours) and bulk(5-12 hours), min. storage duration is 90 days.**
+- **S3 Glacier Deep Archive(bucket with two glaciers): standard(12 hours), bulk(48 hours), min. storage duration is 180 days.**
+
+### S3- Intelligent Tiering (dollar bucket)
+- small monthly monitoring and auto-tiering fee
+- *move objects automatically between Access Tiers based on usage.*
+- No retrieval charges in S3- intelligent tiering
+- Access Tiers:
+
+      - frequent access tier (automatic): default tier, day to day access
+      - infrequent access tier (automatic): objects not accessed for 30 days
+      - archive instant access tier(automatic): objects not accessed for 90 days
+      - archive access tier (optional): configurable from 90 to 700+ days
+      - deep archive access tier (optional): configurable from 180 to 700+ days
+
+### Amazon S3 storage classes- COMPARISON 
+- just see to understand- don't memorize
+<img width="800" height="600" alt="WhatsApp Image 2026-12-14 at 16 36 23" src="https://github.com/user-attachments/assets/dd8a658b-fbbb-4051-98f5-a13297cdbd3e" />
+### Lifecycle configurtions: using lifecycle rule configurations under bucket management, you can automate the movement of objects between tiers/storage classes.
+
+## S3 Express One Zone: storage class (special one)
+- extremely high performance, single AZ storage class
+- objects stored in a directory bucket(bucket in a single AZ), normal bucket is in 3 AZs
+- handles 10^6 requests per sec with a single digit millisec latency
+- upto 10x better performance than S3 standard(50% lower cost)
+- durability (11 9's) and availability (99.95%)
+- use cases: latency-sensitive apps, data-intensive apps, AI & ML model training, HPC (High Performance Computing)
+- best integrated with SageMaker Model training, Athena, EMR, Glue, etc
+  
+<img width="500" height="500" alt="WhatsApp Image 2026-12-14 at 17 00 15" src="https://github.com/user-attachments/assets/e91e4a15-fa5c-4adf-8370-03f4b3723b38" />
 
 # Amazon S3 - Advanced
+## Amazon S3- Moving between storage classes
+- 
 
 # stateful web app: MyClothes.com
 - shopping website with hundreads of users at the same time
