@@ -163,7 +163,48 @@
 
 # Amazon S3 - Advanced
 ## Amazon S3- Moving between storage classes
-- 
+- moving objects can be manual using edit storage class or automated using a lifecycle rules
+<img width="910" height="720" alt="WhatsApp Image 2026-12-17 at 12 29 35" src="https://github.com/user-attachments/assets/01d27629-fecd-492c-bfdb-2965193f35d9" />
+
+### Lifecycle Rules
+- **Transition rules: configure objects to transition to another storage class after sometime, ex- move objects to Standard-IA class 60 days after creation.**
+- **Expiration rules: configure objects to expire/delete after sometime, ex- access log files can be set to delete after 365 days.**
+
+      - can be used to delete old versions of a file(if versioning is enabled)
+      - can be used to delete incomplete multi- part uploads (after 2 weeks )
+
+- rules can be created for certain prefix(ex- s3://my-bucket/mp3/*) and for certain objects Tags(ex- Department: Finance)
+
+### Amazon S3- lifecycle rules: scenario- 1
+- EC2 application creates thumbnails from images, these thumbnails can be easily re-created, and only need to kept for 60 days. The source images(uploaded on S3), should be immediately retrieved for these 60 days and afterwards user can wait up to 6 hours. design this!
+- S3 source images: standard-GP, with lifecycle rules configuration to transition them to Glacier flexible retrieval after 60 days
+- S3 thumbnails: one zone- IA, with lifecycle rules configuration to expire/delete them after 60 days
+
+### Amazon S3- lifecycle rules: scenario- 2
+- you should be able to recover your deleted S3 objects immediately for 30 days, although this happens rarely. After this time, up to 365 days, deleted objects should be recoverable within 48 hours
+- *imp in order to get delete marker ie recoverability*: enable versioning: to have objects versions, so that "deleted objects" are hidden by a "delete marker" and can be recovered.
+- transition the "non-current versions" of objects to Standard-IA
+- transition these "non-current versions" of objects to Glacier Deep Archive
+
+### Storage class analytics
+- to improve lifecycle rules
+- it helps you decide when to transition objects to the right storage class
+- recommendations for Standard and Standard- IA(doesn't work for One-zone IA or glacier)
+- .csv report is updated daily, 24-48 hours to start seeing data analysis
+
+### *IMP* Amazon S3- REQUESTER PAYS
+- In general, bucket owners pay for all storage cost and data transfer costs
+- with *requester pays bucket*, the requester instead of the bucket owner pays the cost of the request ie network cost
+- helpful when you want to share large datasets with other accounts
+- **note:** the requester must be authenticated in AWS (for billing, its can't be anonymous)
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/ce51ac3e-040e-4db3-8b31-d757840af831" />
+
+### Amazon S3- EVENT NOTIFICATIONS
+- S3: ObjectCreated, S3: ObjectRemoved, S3: ObjectRestore, S3: ObjectReplication
+- object name filtering possible(*.jpg)
+- use case: generate thumbnails of images in S3
+- can create as many "S3 events" as desired
+- s3 event notifications typically deliver events in seconds but can take 1 or minutes
 
 # stateful web app: MyClothes.com
 - shopping website with hundreads of users at the same time
